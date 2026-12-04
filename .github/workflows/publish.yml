@@ -23,7 +23,7 @@ jobs:
 
       - name: Check tag matches pyproject version
         run: |
-          python -c "import os,pathlib,tomllib; v=tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version']; t=os.environ['GITHUB_REF_mcp-token-guard'].lstrip('v'); print('tag', t, 'version', v); raise SystemExit(0 if v==t else 1)"
+          python -c "import os,pathlib,tomllib; v=tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version']; t=os.environ['GITHUB_REF_NAME'].lstrip('v'); print('tag', t, 'version', v); raise SystemExit(0 if v==t else 1)"
 
       - name: Build sdist and wheel
         run: |
