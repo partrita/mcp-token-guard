@@ -1,0 +1,114 @@
+{
+  "query": "protein language model",
+  "sources": [
+    "arxiv",
+    "biorxiv",
+    "pubmed"
+  ],
+  "days": 3650,
+  "found": 18,
+  "count": 6,
+  "results": [
+    {
+      "source": "pubmed",
+      "id": "43138112",
+      "title": "DeepRL: Learning Hierarchical Language Representation for Enhancing Drug Discovery.",
+      "authors": [
+        "Yu H",
+        "Feng Z",
+        "Xia Y"
+      ],
+      "author_count": 6,
+      "date": "2026-12-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43138112/",
+      "doi": "10.1109/jbhi.2026.3760356",
+      "venue": "IEEE J Biomed Health Inform",
+      "volume": "PP"
+    },
+    {
+      "source": "arxiv",
+      "id": "2612.05134",
+      "title": "GROVE: Rethinking Evaluation of Function-Conditioned Protein Design -- Target Specificity or Reference Overlap?",
+      "authors": [
+        "Leandro Yu Jin Liang",
+        "Bin Feng",
+        "Zi-Ang Ma"
+      ],
+      "author_count": 5,
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.05134",
+      "venue": "arXiv preprint",
+      "abstract": "Function-conditioned protein design maps a functional specification to a protein sequence. Benchmarks report alignment and foldability alongside novelty and diversity. These measurements do not identify whether a high alignment score reflects target response, reference overlap, or compatibility with many specifications. On public PDFBench outputs, exact retrieval outscores the evaluated generators on alignment in both task settings. Conversely, unconditioned protein language models largely clear the reference gate while ranking their assigned specification near chance. We introduce GROVE, a candidate-level diagnostic vector with two complementary audits. Reference control tests target preference over a fixed control together with a declared-reference gate; same-task target ranking compares the assigned specification against the full task pool. Structural and annotation evidence remain separate supporting diagnostics. InterPro conditioning improves average target ranking across two scorers and a separate three-seed generation experiment. However, reference-control gains depend on the reference bank, search settings and control texts. GROVE distinguishes exact retrieval, reference-distant but specification-insensitive generation, and scorer-consistent evidence of functional conditioning without treating computational diagnostics as biological validation.",
+      "category": "cs.LG",
+      "comment": "27 pages, including 8 pages of main text and references and 19 pages of supplementary material"
+    },
+    {
+      "source": "biorxiv",
+      "id": "PPR1385058",
+      "title": "Habit, not knowledge: LLMs fall back on a protein's typical direction when recalling signed regulatory interactions",
+      "authors": [
+        "Ahmad ST",
+        "Khan FF"
+      ],
+      "author_count": 2,
+      "date": "2026-12-03",
+      "url": "https://doi.org/10.64898/2026.12.02.770745",
+      "doi": "10.64898/2026.12.02.770745",
+      "venue": "bioRxiv",
+      "abstract": "Large language models (LLMs) are increasingly being used to interpret molecular interaction data, which assumes they have reliable knowledge of which proteins activate or inhibit others. Whether the interaction knowledge inside these models is reliable cannot be read from a single accuracy figure. Most proteins act in one direction on most partners, so a model can score well by predicting the direction a protein usually follows (its habit) without knowing specific relationships. We built SigHabitBench to separate knowledge from habit. For 108 human proteins with a clear habit, we took two similarly well-documented OmniPath interactions: one following the habit, one contradicting it. We asked LLMs whether each protein stimulates or inhibits each partner, allowing them to abstain from answering. Half the correct answers are \"stimulates\" and half \"inhibits\", so random guessing and always following the habit both score 50%. Across fourteen models from eight developers, accuracy was lower on habit-contradicting interactions, by a median 36.5 percentage points (95% CI 29.5-45.1). That is, when answering, models were usually right if the correct answer matched the protein's habit (63-90% correct) and often wrong if it did not (23-52% correct; no model significantly above chance). Abstention was similar in both cases, so the gap reflects wrong answers rather than caution. The gap survived answer-order reversal and stricter ground truth. Asked what each protein usually does, models named habits matching their errors. The results indicate LLM accuracy here largely reflects habit, not knowledge of individual interactions. LLMs are least reliable where a protein departs from its habit.",
+      "cited_by": 0,
+      "preprint": true
+    },
+    {
+      "source": "biorxiv",
+      "id": "PPR1384981",
+      "title": "CLIPer: Contrastive Learning for Disordered Linker Prediction and Discrimination from Other Disordered Regions",
+      "authors": [
+        "Hu J",
+        "Lu X",
+        "Wang K"
+      ],
+      "author_count": 3,
+      "date": "2026-12-03",
+      "url": "https://doi.org/10.64898/2026.12.02.770943",
+      "doi": "10.64898/2026.12.02.770943",
+      "venue": "bioRxiv",
+      "abstract": "Disordered linkers (DLs) are intrinsically disordered regions that connect adjacent functional regions/domains, thereby contributing to key cellular functions such as allosteric regulation, phase separation, and DNA packaging. Accurate DL prediction is therefore biologically important and has attracted considerable research interest. However, owing to the limited amount of experimentally annotated data (only about 400 DLs are currently known), most existing DL predictors cannot accurately distinguish DL regions from other disordered regions. To address this issue, we developed a novel prediction model, CLIPer (Contrastive Learning for Intrinsically Disordered Protein Linker), which is based on the protein language model ProstT5 and incorporates contrastive learning to discriminate DLs from other disordered regions. We designed two evaluation scenarios and compared our model with the best-performing DL predictors in CAID3, the most recent Critical Assessment of Protein Intrinsic Disorder Prediction: (1) a typical scenario, predicting whether a residue belongs to a linker or non-linker region; and (2) a discrimination scenario, predicting whether a disordered residue belongs to a DL or another type of disordered region. The results demonstrate that our model outperforms other methods across both scenarios, indicating that CLIPer can not only accurately predict DLs but also distinguish them from other disordered regions. CLIPer is freely available at https://github.com/hjhuiuaa/CLIPer .",
+      "cited_by": 0,
+      "preprint": true
+    },
+    {
+      "source": "biorxiv",
+      "id": "PPR1384975",
+      "title": "Digital Dissection: An Interactive Web Tool for Spatial Transcriptomics Analysis",
+      "authors": [
+        "Liu M",
+        "Le H",
+        "Chiu L"
+      ],
+      "author_count": 7,
+      "date": "2026-12-03",
+      "url": "https://doi.org/10.64898/2026.12.02.770955",
+      "doi": "10.64898/2026.12.02.770955",
+      "venue": "bioRxiv",
+      "abstract": "Spatial transcriptomics resolves gene expression across tissue sections, but interpreting a section requires several separate analytical tools and knowledge of R or Python. We present Digital Dissection, a browser-based tool that processes 10x Visium datasets and supports analysis from raw counts to candidate compounds in a single interface. In addition to quality control, clustering, and cell-type deconvolution, Digital Dissection supports freehand tissue region selection, differential expression analysis, pathway enrichment, and protein protein interaction network analysis. The platform also identifies compound annotations associated with network hub proteins and provides an optional large language model interface for further biological exploration. We demonstrated the capabilities of Digital Dissection using spatial transcriptomics data from patients with prostate adenocarcinoma, lung adenocarcinoma, and glioblastoma. An integrated workflow that produced results comparable to those obtained through manual analysis in R.",
+      "cited_by": 0,
+      "preprint": true
+    },
+    {
+      "source": "pubmed",
+      "id": "43133589",
+      "title": "TRKG: Two-Stage LLM Retrieval and Reinforcement Reranking for Biomedical Knowledge Graph Completion.",
+      "authors": [
+        "Li L",
+        "Jin Z",
+        "Jin D"
+      ],
+      "author_count": 8,
+      "date": "2026-12-03",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43133589/",
+      "doi": "10.1093/bioinformatics/btag908",
+      "venue": "Bioinformatics"
+    }
+  ]
+}
