@@ -55,7 +55,7 @@ token); install the `tiktoken` extra for exact cl100k_base counts.
 ## Install
 
 ```bash
-uvx mcp-token-guard -- --help        # run without installing (once released)
+uvx mcp-token-guard demo             # run without installing (once released)
 uv add mcp-token-guard               # or add it to a project
 ```
 
@@ -90,7 +90,7 @@ never polluted):
 
 ```text
 [mcp-token-guard] tools/call id=2 4759→1524 tokens (-68.0%)
-[mcp-token-guard] total 4759→1524 tokens (-68.0%) over 1 messages
+[mcp-token-guard] total 4759→1524 tokens (-68.0%) over 1 message
 ```
 
 Add `--stats-file tokens.jsonl` to append one JSON record per call:

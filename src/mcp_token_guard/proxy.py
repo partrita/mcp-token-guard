@@ -256,7 +256,8 @@ class Proxy:
             print(
                 f"[mcp-token-guard] total {self.report.before_tokens}→"
                 f"{self.report.after_tokens} tokens "
-                f"(-{self.report.saved_pct}%) over {self.report.compressed} messages",
+                f"(-{self.report.saved_pct}%) over {self.report.compressed} "
+                f"message{'s' if self.report.compressed != 1 else ''}",
                 file=self.report_stream,
                 flush=True,
             )
