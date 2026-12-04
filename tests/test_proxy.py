@@ -219,32 +219,91 @@ def test_end_to_end_with_policy_flags_and_stats_file(tmp_path: Path) -> None:
 SDK_SERVER = Path(__file__).parent / "fixtures" / "sdk_server.py"
 
 
-@pytest.mark.skipif(
-    __import__("importlib.util", fromlist=["util"]).find_spec("mcp") is None,
-    reason="the official MCP SDK is not installed",
-)
+def _read_until(handle, wanted: set[int], timeout: float = 60.0) -> dict[int, dict]:
+    """Read response lines until every wanted id has arrived (a real client behaviour)."""
+    import select
+    import time
+
+    answers: dict[int, dict] = {}
+    deadline = time.monotonic() + timeout
+    while wanted - set(answers):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        ready, _, _ = select.select([handle], [], [], remaining)
+        if not ready:
+            continue
+        line = handle.readline()
+        if not line:
+            break
+        message = json.loads(line)
+        if "id" in message:
+            answers[message["id"]] = message
+    return answers
+
+
 def test_proxy_works_with_the_official_sdk_server() -> None:
-    requests = [
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-                "protocolVersion": "2025-06-18",
-                "capabilities": {},
-                "clientInfo": {"name": "test", "version": "0"},
-            },
-        },
-        {"jsonrpc": "2.0", "method": "notifications/initialized"},
-        {
-            "jsonrpc": "2.0",
-            "id": 2,
-            "method": "tools/call",
-            "params": {"name": "big", "arguments": {"count": 25}},
-        },
-    ]
-    answers, stderr, stdout = _run_proxy(["--max-items", "10"], requests, target=SDK_SERVER)
-    assert 2 in answers, f"stderr={stderr!r} stdout={stdout[:400]!r}"
+    """The official SDK enforces the initialize handshake, so behave like a real client."""
+    import subprocess
+
+    process = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "mcp_token_guard",
+            "--max-items",
+            "10",
+            "--",
+            sys.executable,
+            str(SDK_SERVER),
+        ],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+    )
+    assert process.stdin is not None and process.stdout is not None
+    answers: dict[int, dict] = {}
+    try:
+        process.stdin.write(
+            json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2025-06-18",
+                        "capabilities": {},
+                        "clientInfo": {"name": "test", "version": "0"},
+                    },
+                }
+            )
+            + "\n"
+        )
+        process.stdin.flush()
+        answers.update(_read_until(process.stdout, {1}))
+
+        process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+        process.stdin.write(
+            json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/call",
+                    "params": {"name": "big", "arguments": {"count": 25}},
+                }
+            )
+            + "\n"
+        )
+        process.stdin.flush()
+        answers.update(_read_until(process.stdout, {2}))
+    finally:
+        process.stdin.close()
+        process.wait(timeout=60)
+        stderr = process.stderr.read() if process.stderr else ""
+
+    assert 1 in answers and 2 in answers, f"stderr={stderr!r}"
     assert answers[2]["result"]["isError"] is False
     payload = json.loads(answers[2]["result"]["content"][0]["text"])
     assert len(payload["results"]) == 11
