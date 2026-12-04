@@ -10,9 +10,7 @@ kilometre-long abstracts, cap the 200-item arrays, compact the JSON — then rep
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-compatible-6f42c1)](https://modelcontextprotocol.io)
-<!-- PyPI badge: enable after the first release
 [![PyPI](https://img.shields.io/badge/pypi-mcp--token--guard-blue)](https://pypi.org/project/mcp-token-guard/)
--->
 
 > 한국어 요약은 [아래](#한국어-요약)에 있습니다.
 
@@ -55,7 +53,7 @@ token); install the `tiktoken` extra for exact cl100k_base counts.
 ## Install
 
 ```bash
-uvx mcp-token-guard demo             # run without installing (once released)
+uvx mcp-token-guard demo             # run without installing
 uv add mcp-token-guard               # or add it to a project
 ```
 
@@ -84,6 +82,65 @@ Nothing else changes — the client still talks JSON-RPC to what it thinks is th
 # Claude Code
 claude mcp add papers -- uvx mcp-token-guard --max-items 10 -- uvx paper-radar-mcp
 ```
+
+### Antigravity CLI (`agy`)
+
+Global `~/.gemini/config/mcp_config.json` (or `.agents/mcp_config.json` for one workspace)
+— the proxy goes in front of the server you were already using:
+
+```json
+{
+  "mcpServers": {
+    "papers": {
+      "command": "uvx",
+      "args": ["mcp-token-guard", "--", "uvx", "paper-radar-mcp"]
+    }
+  }
+}
+```
+
+### Codex CLI (`codex`)
+
+`~/.codex/config.toml` (global) or `.codex/config.toml` (project):
+
+```toml
+[mcp_servers.papers]
+command = "uvx"
+args = ["mcp-token-guard", "--", "uvx", "paper-radar-mcp"]
+```
+
+The same entry from the shell:
+
+```bash
+codex mcp add papers -- uvx mcp-token-guard -- uvx paper-radar-mcp
+```
+
+### OpenCode CLI (`opencode`)
+
+```bash
+opencode mcp add papers -- uvx mcp-token-guard -- uvx paper-radar-mcp
+```
+
+or by hand in `~/.config/opencode/opencode.jsonc` (or the project's `opencode.jsonc`):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "papers": {
+        "type": "local",
+        "command": ["uvx", "mcp-token-guard", "--", "uvx", "paper-radar-mcp"]
+      }
+    }
+  }
+}
+```
+
+With `opencode mcp add`, add `--global` to write the global config instead of the project
+one. Policy flags go before the `--` separator:
+`["uvx", "mcp-token-guard", "--max-items", "10", "--", "uvx", "paper-radar-mcp"]`.
+
 
 Each compressed call prints one line to **stderr** (stdout is the protocol channel and is
 never polluted):
