@@ -9,7 +9,7 @@ description = "Compress MCP tool results and measure the tokens saved — a stdi
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Kim Taeyun" }]
+authors = [{ name = "Taeyoon Kim" }]
 keywords = [
     "mcp",
     "model-context-protocol",
